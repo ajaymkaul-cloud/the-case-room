@@ -1723,9 +1723,10 @@ document.getElementById('copy-result-btn').addEventListener('click', copyStamp);
       if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(el, anchor); else document.body.prepend(el);
     }
     el.firstChild.textContent = 'Your earlier progress has expired. Starting a new case.'; el.hidden = false;
-    clearTimeout(showFreshNotice.timer); showFreshNotice.timer = setTimeout(hideFreshNotice, 12000);
+    clearTimeout(showFreshNotice.timer);  // No timer: a timed hide moved the page. It goes on Start, on the first move, or on ×.
   }
   function hideFreshNotice() { const el = document.getElementById('cr-fresh-notice'); if (el) el.hidden = true; }
+  document.addEventListener('click', e => { const t = e.target && e.target.closest ? e.target.closest('.ci-start, #start-btn, #start-link, #cr-return button') : null; if (t) hideFreshNotice(); }, true);
 
   const css = document.createElement('style');
   css.textContent = `
